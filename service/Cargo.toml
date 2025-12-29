@@ -30,6 +30,7 @@ redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
 # 认证
 jsonwebtoken = "9.2"
 argon2 = "0.5"
+chrono = { version = "0.4", features = ["serde"] }
 
 # 配置
 config = "0.14"

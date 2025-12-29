@@ -1,2 +1,3 @@
-// 数据访问层
-// TODO: 实现数据库操作
+pub mod user_repository;
+
+pub use user_repository::*;

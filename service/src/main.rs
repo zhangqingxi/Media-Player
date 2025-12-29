@@ -1,5 +1,7 @@
 use axum::{routing::get, Router};
+use sqlx::postgres::PgPoolOptions;
 use std::net::SocketAddr;
+use std::sync::Arc;
 use tower_http::cors::CorsLayer;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
@@ -19,7 +21,23 @@ async fn main() -> anyhow::Result<()> {
     let config = config::Config::from_env()?;
     log_startup_info(&config);
     
-    let app = build_router();
+    // 初始化数据库连接池
+    let pool = PgPoolOptions::new()
+        .max_connections(20)
+        .connect(&config.database_url)
+        .await?;
+    
+    tracing::info!("✅ Database connected");
+    
+    // 初始化服务
+    let user_repo = Arc::new(repository::UserRepository::new(pool.clone()));
+    let auth_service = Arc::new(service::AuthService::new(
+        user_repo,
+        config.jwt_secret.clone(),
+        config.jwt_expires_in,
+    ));
+    
+    let app = build_router(auth_service);
     let addr = SocketAddr::from(([127, 0, 0, 1], config.port));
     
     start_server(addr, app).await
@@ -42,11 +60,11 @@ fn log_startup_info(config: &config::Config) {
     tracing::info!("🔗 Address: http://{}:{}", config.host, config.port);
 }
 
-fn build_router() -> Router {
+fn build_router(auth_service: Arc<service::AuthService>) -> Router {
     Router::new()
         .route("/", get(root))
         .route("/health", get(health))
-        .nest("/api/v1", api::routes())
+        .nest("/api/v1", api::routes(auth_service))
         .layer(CorsLayer::permissive())
 }
 
