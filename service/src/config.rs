@@ -23,9 +23,11 @@ impl Config {
             app_env: Self::get_env("APP_ENV", "development"),
             host: Self::get_env("HOST", "127.0.0.1"),
             port: Self::get_env("PORT", "8000").parse()?,
-            database_url: env::var("DATABASE_URL")?,
+            database_url: env::var("DATABASE_URL")
+                .map_err(|_| anyhow::anyhow!("DATABASE_URL environment variable not found. Please check your .env file"))?,
             redis_url: Self::get_env("REDIS_URL", "redis://localhost:6379"),
-            jwt_secret: env::var("JWT_SECRET")?,
+            jwt_secret: env::var("JWT_SECRET")
+                .map_err(|_| anyhow::anyhow!("JWT_SECRET environment variable not found. Please check your .env file"))?,
             jwt_expires_in: Self::get_env("JWT_EXPIRES_IN", "86400").parse()?,
         })
     }

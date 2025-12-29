@@ -16,6 +16,9 @@ mod utils;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // 加载 .env 文件
+    dotenvy::dotenv().ok();
+    
     init_logging();
     
     let config = config::Config::from_env()?;
@@ -28,6 +31,17 @@ async fn main() -> anyhow::Result<()> {
         .await?;
     
     tracing::info!("✅ Database connected");
+    
+    // 开发环境自动运行数据库迁移
+    if config.app_env == "development" {
+        tracing::info!("🔄 Running database migrations (development mode)...");
+        sqlx::migrate!("./migrations")
+            .run(&pool)
+            .await?;
+        tracing::info!("✅ Migrations completed");
+    } else {
+        tracing::info!("⏭️  Skipping auto-migration (production mode)");
+    }
     
     // 初始化服务
     let user_repo = Arc::new(repository::UserRepository::new(pool.clone()));
