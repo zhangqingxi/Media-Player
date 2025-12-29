@@ -1,0 +1,209 @@
+# ============================================
+# 历史备份文件（不提交）
+# ============================================
+service.bak/
+demo/
+*.bak
+*.backup
+
+# ============================================
+# Rust
+# ============================================
+# 编译输出
+service/target/
+service/**/*.rs.bk
+service/**/*.pdb
+
+# Cargo
+service/Cargo.lock
+service/**/*.orig
+
+# ============================================
+# Flutter/Dart
+# ============================================
+# 编译输出
+client/.dart_tool/
+client/.flutter-plugins
+client/.flutter-plugins-dependencies
+client/.packages
+client/.pub-cache/
+client/.pub/
+client/build/
+client/flutter_*.png
+client/linked_*.ds
+client/unlinked.ds
+client/unlinked_spec.ds
+
+# Android
+client/android/**/gradle-wrapper.jar
+client/android/.gradle
+client/android/captures/
+client/android/gradlew
+client/android/gradlew.bat
+client/android/local.properties
+client/android/**/GeneratedPluginRegistrant.java
+client/android/key.properties
+client/*.jks
+
+# iOS
+client/ios/**/*.mode1v3
+client/ios/**/*.mode2v3
+client/ios/**/*.moved-aside
+client/ios/**/*.pbxuser
+client/ios/**/*.perspectivev3
+client/ios/**/*sync/
+client/ios/**/.sconsign.dblite
+client/ios/**/.tags*
+client/ios/**/.vagrant/
+client/ios/**/DerivedData/
+client/ios/**/Icon?
+client/ios/**/Pods/
+client/ios/**/.symlinks/
+client/ios/**/profile
+client/ios/**/xcuserdata
+client/ios/.generated/
+client/ios/Flutter/App.framework
+client/ios/Flutter/Flutter.framework
+client/ios/Flutter/Flutter.podspec
+client/ios/Flutter/Generated.xcconfig
+client/ios/Flutter/ephemeral
+client/ios/Flutter/app.flx
+client/ios/Flutter/app.zip
+client/ios/Flutter/flutter_assets/
+client/ios/Flutter/flutter_export_environment.sh
+client/ios/ServiceDefinitions.json
+client/ios/Runner/GeneratedPluginRegistrant.*
+
+# macOS
+client/macos/Flutter/GeneratedPluginRegistrant.swift
+client/macos/Flutter/ephemeral
+
+# Windows
+client/windows/flutter/generated_plugin_registrant.cc
+client/windows/flutter/generated_plugin_registrant.h
+client/windows/flutter/generated_plugins.cmake
+
+# Linux
+client/linux/flutter/generated_plugin_registrant.cc
+client/linux/flutter/generated_plugin_registrant.h
+client/linux/flutter/generated_plugins.cmake
+
+# Web
+client/web/
+
+# ============================================
+# 数据库
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# 日志
+# ============================================
+*.log
+logs/
+service/logs/
+
+# ============================================
+# 环境变量
+# ============================================
+.env
+.env.local
+.env.*.local
+service/.env
+
+# ============================================
+# IDE
+# ============================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Android Studio
+*.iml
+.gradle
+local.properties
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+.idea/caches
+
+# ============================================
+# 操作系统
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# 临时文件
+# ============================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+
+# ============================================
+# 依赖
+# ============================================
+node_modules/
+vendor/
+
+# ============================================
+# 构建产物
+# ============================================
+dist/
+out/
+release/
+*.apk
+*.ipa
+*.exe
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+
+# ============================================
+# 测试覆盖率
+# ============================================
+coverage/
+*.coverage
+.nyc_output/
+
+# ============================================
+# 其他
+# ============================================
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
