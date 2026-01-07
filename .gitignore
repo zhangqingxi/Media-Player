@@ -7,6 +7,29 @@ demo/
 *.backup
 
 # ============================================
+# Go
+# ============================================
+# 编译输出
+server/*.exe
+server/*.exe~
+server/*.dll
+server/*.so
+server/*.dylib
+server/server
+server/main
+
+# 测试
+server/*.test
+server/*.out
+
+# Go workspace
+server/go.work
+server/go.work.sum
+
+# 依赖
+server/vendor/
+
+# ============================================
 # Rust
 # ============================================
 # 编译输出
@@ -112,6 +135,7 @@ service/logs/
 .env.local
 .env.*.local
 service/.env
+server/.env
 
 # ============================================
 # IDE

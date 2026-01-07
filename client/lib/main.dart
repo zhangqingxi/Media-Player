@@ -1,7 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'core/theme/app_theme.dart';
+import 'features/auth/screens/login_screen.dart';
+import 'features/auth/screens/register_screen.dart';
+import 'features/auth/screens/forgot_password_screen.dart';
+import 'features/main/screens/main_screen.dart';
+import 'features/storage/screens/add_storage_source_screen.dart';
+import 'features/storage/screens/local_storage_config_screen.dart';
+import 'features/storage/screens/webdav_config_screen.dart';
+import 'features/storage/screens/smb_config_screen.dart';
+import 'features/storage/screens/cloud115_auth_screen.dart';
 
 void main() {
+  // Web 平台字体渲染优化
+  if (kIsWeb) {
+    // 强制使用 HTML 渲染器以获得更好的字体渲染
+    // 在 index.html 中设置或通过命令行参数
+  }
+  
   runApp(
     const ProviderScope(
       child: MediaPlayerApp(),
@@ -14,51 +32,49 @@ class MediaPlayerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Media Player',
-      theme: _buildLightTheme(),
-      darkTheme: _buildDarkTheme(),
-      themeMode: ThemeMode.system,
-      home: const HomePage(),
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Media Player',
+          theme: _buildTheme(Brightness.light),
+          darkTheme: _buildTheme(Brightness.dark),
+          themeMode: ThemeMode.system,
+          debugShowCheckedModeBanner: false,
+          home: const LoginScreen(),
+          routes: {
+            '/login': (context) => const LoginScreen(),
+            '/register': (context) => const RegisterScreen(),
+            '/forgot-password': (context) => const ForgotPasswordScreen(),
+            '/home': (context) => const MainScreen(),
+            '/storage/add': (context) => const AddStorageSourceScreen(),
+            '/storage/local': (context) => const LocalStorageConfigScreen(),
+            '/storage/webdav': (context) => const WebDAVConfigScreen(),
+            '/storage/smb': (context) => const SMBConfigScreen(),
+            '/storage/cloud115': (context) => const Cloud115AuthScreen(),
+          },
+        );
+      },
     );
   }
 
-  ThemeData _buildLightTheme() {
-    return ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      useMaterial3: true,
-    );
-  }
-
-  ThemeData _buildDarkTheme() {
-    return ThemeData.dark(useMaterial3: true);
-  }
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Media Player'),
-      ),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.movie, size: 100),
-            SizedBox(height: 20),
-            Text(
-              'Welcome to Media Player',
-              style: TextStyle(fontSize: 24),
-            ),
-            SizedBox(height: 10),
-            Text('Project initialized successfully!'),
-          ],
+  ThemeData _buildTheme(Brightness brightness) {
+    final baseTheme = brightness == Brightness.light 
+        ? AppTheme.lightTheme 
+        : AppTheme.darkTheme;
+    
+    // Web 平台字体优化
+    if (kIsWeb) {
+      return baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(
+          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+          fontSizeFactor: 1.0,
         ),
-      ),
-    );
+      );
+    }
+    
+    return baseTheme;
   }
 }
